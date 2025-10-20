@@ -1,0 +1,46 @@
+port: "9301"
+logLevel: "debug"
+logPath: "./log"
+mongo:
+  aut_mechanism: "SCRAM-SHA-1"
+  db: "ipcc_aaa"
+  user: ""
+  password: ""
+  authSource:
+  hosts:
+    - "mongodb://localhost:27017"
+translateFilePath: "./translation/"
+translateDefaultLang: "fa"
+translateLangHeaderKey: "lang"
+translateIsDisable: false
+jwtExpiration: "20h"
+jwtPrivateKey: "secret"
+refreshTokenExpiration: 1h
+refreshTokenPrivateKey: "secretRefresh"
+encryptKey: "should have 16 or 32 length"
+authHeaderKey: "Authorization"
+elasticSearchURL: http://url:ip 
+elasticSearchIndex: elasticIndex
+elasticSearchUsername: elasticSearchUsername
+elasticSearchPassword: elasticSearchPassword
+adminUsers:
+  - password: "admin"
+    isAdmin: true
+    mobileNumber: "09190070451"
+    fullName: "kamyab khodayari"
+    email: "k.khodayari@ravanertebat.com"
+redis:
+  address: 
+    - localhost:6379
+  password: ""
+  network: "tcp"
+  connType: stand-alone OR sentinel OR cluster OR sentinel-cluster
+  sentinelUserName : 
+  sentinelPassword :
+  masterName : required if connType is sentinel or sentinel-cluster
+  redisDB:
+    - name: "token"
+      db: 1
+    - name: "casbin"
+      db: 6
+contectCenterGRPC: "localhost:9401"

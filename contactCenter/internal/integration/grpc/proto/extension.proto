@@ -1,0 +1,64 @@
+syntax = "proto3";
+
+package contactcenter;
+option go_package = "/pb";
+import "google/protobuf/timestamp.proto";
+
+// The contact center service definition.
+service ContactCenter {
+  // Gets an extension by ID
+  rpc GetExtensionByID (ExtensionRequest) returns (Extension) {}
+   // Retrieves user open status
+  rpc UserOpenStatus (UserOpenStatusRequest) returns (UserOpenStatusResponse) {}
+  rpc CloseLastOpenStatus (CloseLastOpenStatusRequest) returns (ColseLastOpenStatusResponse) {}
+  rpc LoginStaff (LoginStaffRequest) returns (LoginStaffResponse) {}
+  rpc LoginStaffIfNotLogin (LoginStaffRequest) returns (LoginStaffResponse) {}
+  rpc LogoutAndEndBreak (LogoutAndEndBreakRequest) returns (LogoutAndBreakResponse) {}
+}
+
+// The request message containing the extension ID.
+message ExtensionRequest {
+  string uuid = 1;
+}
+message CloseLastOpenStatusRequest {
+  string user_id = 1;
+}
+
+message LoginStaffRequest {
+  string extension = 1;
+}
+
+message LogoutAndEndBreakRequest {
+  string extension = 1;
+  string user_id = 2;
+}
+
+message LoginStaffResponse {}
+message LogoutAndBreakResponse {}
+
+message ColseLastOpenStatusResponse {}
+
+// The request message containing the user IDs.
+message UserOpenStatusRequest {
+  repeated string user_ids = 1;
+}
+
+message UserOpenStatusResponse {
+  message UserOpenStatus {
+    string user_id = 1;
+    string reason = 2;
+    string type = 3;
+    google.protobuf.Timestamp request_time = 4;
+    google.protobuf.Timestamp start = 5;
+    google.protobuf.Timestamp end = 6;
+    int32 duration = 7;
+  }
+  repeated UserOpenStatus user_open_statuses = 1;
+}
+
+// The response message containing the extension details
+message Extension {
+  string uuid = 1;
+  string number = 2;
+  string password = 3;
+}

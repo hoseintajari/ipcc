@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package contactcenter;
+option go_package = "/pb";
+
+message CreateAgentRequest {
+  string agentName = 1;
+  string extension = 2;
+  string userId = 3;
+}
+
+message UpsertAgentRequest {
+  string agentName = 1;
+  string extension = 2;
+  string userId = 3;
+}
+
+message CreateAgentResponse {
+    string agentUUID = 1;
+  }
+
+message UpsertAgentResponse {
+    string agentUUID = 1;
+  }
+
+message RemoveAgentRequest {
+  string agentUUID = 1;
+}
+
+message RemoveAgentResponse {
+}
+
+message LoginToMyQueuesRequest {
+  string user_id = 1;
+  string extension_number = 2;
+}
+
+message LoginToMyQueuesResponse {
+}
+
+
+service AgentService {
+  rpc CreateAgent(CreateAgentRequest) returns (CreateAgentResponse);
+  rpc UpsertAgent(UpsertAgentRequest) returns (UpsertAgentResponse);
+  rpc RemoveAgent(RemoveAgentRequest) returns (RemoveAgentResponse);
+  rpc LoginToMyQueues(LoginToMyQueuesRequest) returns (LoginToMyQueuesResponse);
+}

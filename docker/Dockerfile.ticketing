@@ -1,0 +1,19 @@
+ARG BASH_VERSION=5.0
+FROM amd64/bash:$BASH_VERSION
+RUN sed -i -e 's/http:/https:/' /etc/apk/repositories \
+    && apk --no-cache add --update busybox-suid \
+    && apk --no-cache add curl tzdata ca-certificates net-tools \
+    && mkdir -p /go/bin/log \
+    && mkdir /go/bin/config
+
+ENV TZ=Asia/Tehran
+
+WORKDIR /go/bin/
+COPY ticketing/ticketing .
+# Copy the statics files
+COPY ticketing/config/config.example.yaml ./config/config.example.yaml
+COPY ticketing/translation ./translation
+EXPOSE 8081
+
+# Set the binary.
+ENTRYPOINT /go/bin/ticketing

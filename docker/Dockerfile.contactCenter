@@ -1,0 +1,21 @@
+ARG BASH_VERSION=5.0
+FROM amd64/bash:$BASH_VERSION
+RUN sed -i -e 's/http:/https:/' /etc/apk/repositories \
+    && apk --no-cache add --update busybox-suid \
+    && apk --no-cache add curl tzdata ca-certificates net-tools \
+    && mkdir -p /go/bin/log \
+    && mkdir /go/bin/config \
+    && mkdir -p /go/bin/upload
+
+ENV TZ=Asia/Tehran
+
+WORKDIR /go/bin/
+COPY contactCenter/contactCenter .
+# Copy the statics files
+COPY contactCenter/config/config.example.yaml ./config/config.example.yaml
+COPY contactCenter/translation ./translation
+COPY contactCenter/upload ./upload
+EXPOSE 9000
+
+# Set the binary.
+ENTRYPOINT /go/bin/contactCenter

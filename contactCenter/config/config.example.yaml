@@ -1,0 +1,76 @@
+port: "9400"
+logLevel: debug
+logPath: ./log
+mongo:
+  aut_mechanism: SCRAM-SHA-1
+  db: ipcc_contact_canter
+  user: ""
+  password: ""
+  authSource:
+  hosts:
+    - mongodb://localhost:27017
+translateFilePath: ./translation/
+translateDefaultLang: fa
+translateLangHeaderKey: lang
+translateIsDisable: false
+jwtExpiration: 20h
+jwtPrivateKey: secret
+refreshTokenExpiration: 1h
+refreshTokenPrivateKey: "secretRefresh"
+encryptKey: "should have 16 or 32 length"
+authHeaderKey: Authorization
+elasticSearchURL: http://url:ip 
+elasticSearchIndex: elasticIndex
+elasticSearchUsername: elasticSearchUsername
+elasticSearchPassword: elasticSearchPassword
+callCenter:
+  host: ip
+  port: port
+  password: password
+  timeout: timeout
+  isDisableLogger: disable socket logs:boolean
+  webrtc: wss://ip:port
+  gateway: 
+  voiceURL: "http://localhost:8082"
+  voiceToken: jvdfvdfjdnvdfjk
+  outboundCallerNumber: IPCC
+  context: "context"
+  recordingPath: "/var/lib/freeswitch/recordings"
+  appUUID: "95788e50-9500-079e-2807-fd530b0ea370"
+  cacheFilePath: /var/cache/fusionpbx/dialplan.{{Domain}}
+
+fusionDB :
+  host: host
+  username: username
+  password: password
+  port: port
+  dbName: dbName
+  sqlDriver: postgres
+
+freeSwitchDB : 
+  host: host
+  username: username
+  password: password
+  port: port
+  dbName: dbName
+  sqlDriver: postgres
+
+redis:
+  address: 
+    - localhost:6379
+  password: ""
+  network: "tcp"
+  connType: stand-alone OR sentinel OR cluster OR sentinel-cluster
+  sentinelUserName : 
+  sentinelPassword :
+  masterName : required if connType is sentinel or sentinel-cluster
+  redisDB:
+    - name: "token"
+      db: 1
+    - name: "scheduler"
+      db: 2
+    - name: "casbin"
+      db: 6
+
+grpcPort: 9401
+reportTime: 210

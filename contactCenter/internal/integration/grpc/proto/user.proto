@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package contactcenter;
+option go_package = "/pb";
+
+message GetSupervisorRequest {
+  repeated string ccAgents = 1;
+}
+
+message SupervisorInfo {
+  string supervisorID = 1;
+  string supervisorFullname = 2;
+  string userID = 3;
+  string userFullname = 4;
+  string agentUUID = 5;
+
+}
+
+message GetSupervisorResponse {
+  repeated SupervisorInfo supervisors = 1;
+}
+
+
+message User {
+  string fullname = 1;
+  string id = 2;
+  string extensionUUID = 3;
+  string supervisorUserID = 4;
+  string supervisorFullname = 5;
+  string agentUUID = 6;
+  string Extension = 7;
+}
+
+message GetAllUserResponse {
+  repeated User users = 1;
+  int64 totalCount = 2;
+}
+
+message GetAllUserRequest {
+  repeated string userIds = 1;
+  bool hasExtension = 2;
+  int64 limit = 3;
+  int64 offset = 4;
+}
+
+
+service UserService {
+    rpc GetSupervisor(GetSupervisorRequest) returns (GetSupervisorResponse);
+    rpc GetAllUser(GetAllUserRequest) returns (GetAllUserResponse);
+}
+

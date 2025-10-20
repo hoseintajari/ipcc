@@ -1,0 +1,34 @@
+SIP/2.0 183 Session Progress
+Via: SIP/2.0/UDP 10.235.25.2:5080;branch=z9hG4bKBr49XeaStXg2a;rport=5080
+Call-ID: ab1ab01e-9844-123d-c89b-005056ad0fc6
+From: "09351000000"<sip:09351000000@10.235.25.2>;tag=X96QNvKmBKjQc
+To: <sip:989376236692@10.131.231.2:5060>;tag=f6i7ig61-CC-1022-OFC-76
+CSeq: 83934525 INVITE
+Allow: INVITE,ACK,OPTIONS,BYE,CANCEL,INFO,PRACK,NOTIFY,MESSAGE,REFER,UPDATE
+Contact: <sip:10.131.231.2:5060>
+P-Early-Media: sendrecv
+Reason: Q.850;cause=17;text="User busy"
+Content-Length: 0
+
+recv 683 bytes from udp/[10.131.231.2]:5060 at 13:27:18.653369:
+------------------------------------------------------------------------
+SIP/2.0 183 Session Progress
+Via: SIP/2.0/UDP 10.235.25.2:5080;branch=z9hG4bKBr49XeaStXg2a;rport=5080
+Call-ID: ab1ab01e-9844-123d-c89b-005056ad0fc6
+From: "09351000000"<sip:09351000000@10.235.25.2>;tag=X96QNvKmBKjQc
+To: <sip:989376236692@10.131.231.2:5060>;tag=f6i7ig61-CC-1022-OFC-76
+CSeq: 83934525 INVITE
+Allow: INVITE,ACK,OPTIONS,BYE,CANCEL,INFO,PRACK,NOTIFY,MESSAGE,REFER,UPDATE
+Contact: <sip:10.131.231.2:5060>
+Content-Length: 206
+Content-Type: application/sdp
+
+v=0
+o=HuaweiSoftx3000 1689928413 1689928413 IN IP4 10.131.231.2
+s=SipCall
+c=IN IP4 10.131.73.134
+t=0 0
+m=audio 13132 RTP/AVP 8 101
+a=rtpmap:8 PCMA/8000
+a=rtpmap:101 telephone-event/8000
+a=ptime:20

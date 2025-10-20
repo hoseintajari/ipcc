@@ -1,0 +1,63 @@
+################################################################################
+# build
+################################################################################
+kind: pipeline
+type: docker
+name: build and push to artifactory
+
+steps:
+  - name: build
+    image: golang:1.21
+    environment:
+      GOOS: linux
+      CGO_ENABLED: 0 
+      GOARCH: amd64
+    settings:
+      debug: true
+    commands:
+      - APP_VERSION=$(git rev-list HEAD --count --no-merges)
+      - SHA=$(git rev-parse --short HEAD)
+      - echo "APP Version tags $APP_VERSION ,$SHA ,latest"
+      - echo -n "$APP_VERSION,$SHA,latest" >> .tags
+      - go build -o AAA/aaa AAA/cmd/main.go
+      - go build -o contactCenter/contactCenter contactCenter/cmd/main.go
+      - go build -o ticketing/ticketing ticketing/cmd/main.go
+
+  - name: build AAA and push to artifactory
+    image: plugins/docker
+    settings:
+      username: cicd
+      password:
+        from_secret: REGISTRY_PASSWORD
+      repo: artifactory.aecadmin.ir/mtn/ipcc-aaa
+      registry: artifactory.aecadmin.ir
+      dockerfile: docker/Dockerfile.AAA
+
+  - name: build ticketing and push to artifactory
+    image: plugins/docker
+    settings:
+      username: cicd
+      password:
+        from_secret: REGISTRY_PASSWORD
+      repo: artifactory.aecadmin.ir/mtn/ipcc-ticketing
+      registry: artifactory.aecadmin.ir
+      dockerfile: docker/Dockerfile.ticketing
+
+  - name: build contactCenter and push to artifactory
+    image: plugins/docker
+    settings:
+      username: cicd
+      password:
+        from_secret: REGISTRY_PASSWORD
+      repo: artifactory.aecadmin.ir/mtn/ipcc-contact-center
+      registry: artifactory.aecadmin.ir
+      dockerfile: docker/Dockerfile.contactCenter
+
+node:
+  tag: aecde-docker-runner
+trigger:
+  branch:
+    - master
+    - dev
+  event:
+    - push

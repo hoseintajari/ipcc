@@ -1,0 +1,167 @@
+username: jirausername
+password: jirapassword
+projectKey: jiraProjectKey
+jiraBaseUrl: jiraBaseUrl
+mySelfAPI: /rest/api/2/myself
+jiraSearchApi: /rest/api/2/search
+jiraFindIssueApi: /rest/api/2/issue
+createTicketApi: /rest/api/2/issue/
+getProjectInfoApi: /rest/api/2/project
+jiraPriorityApi: /rest/api/2/priority
+jiraSLAApi: /rest/servicedesk/1/servicedesk/agent/PART/sla/metrics
+slowRequestThreshold: 500
+jiraRest:
+  priority: priority.name
+  statusCategory: status.statusCategory.name
+  status: status.name
+  statusId: status.id
+  created: created
+  sla: customfield_11512
+  worklog: worklog
+  issueType: issuetype.id
+  assigneeId: customfield_11507
+  assigneeName: customfield_11506
+  reporterName: customfield_11508
+  reporterId: customfield_11509
+  customerName: customfield_11511
+  customerId: customfield_11510
+  subjectLevel1Id: customfield_11501
+  subjectLevel1Name: customfield_11500
+  subjectLevel2Id: customfield_11503
+  subjectLevel2Name: customfield_11502
+  subjectLevel3Id: customfield_11505
+  subjectLevel3Name: customfield_11504
+  summary: summary
+  description: description
+loadCustomFields:
+  - title: project
+    field: project
+    type: map
+    operation: "="
+    map_value: key
+  - title: summary
+    field: summary
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: description
+    field: description
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: issuetype
+    field: issuetype
+    type: map
+    operation: "~"
+    map_value: id
+  - title: priority
+    field: priority
+    type: map
+    operation: "~"
+    map_value: id
+  - title: assigneeId
+    field: customfield_11507
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: assigneeName
+    field: customfield_11506
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: reporterName
+    field: customfield_11508
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: reporterId
+    field: customfield_11509
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: customerName
+    field: customfield_11511
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: customerId
+    field: customfield_11510
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: subjectLevel1Id
+    field: customfield_11501
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: subjectLevel1Name
+    field: customfield_11500
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: subjectLevel2Id
+    field: customfield_11503
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: subjectLevel2Name
+    field: customfield_11502
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: subjectLevel3Id
+    field: customfield_11505
+    type: string
+    operation: "~"
+    map_value: ""
+  - title: subjectLevel3Name
+    field: customfield_11504
+    type: string
+    operation: "~"
+    map_value: ""
+createTicketBody:
+  fields:
+    - project
+    - summary
+    - description
+    - issuetype
+    - priority
+    - customfield_11501
+    - customfield_11500
+    - customfield_11503
+    - customfield_11502
+    - customfield_11505
+    - customfield_11504
+    - customfield_11509
+    - customfield_11508
+    - customfield_11507
+    - customfield_11506
+    - customfield_11511
+    - customfield_11510
+maxTicketExportCount: 25
+MaxTicketSearchCount: 1000
+calendars:
+  - name: سمپل
+    id: 99
+    workDay:
+      - day: شنبه
+        start: "08:00"
+        end: "17:00"
+      - day: یکشنبه
+        start: "08:00"
+        end: "17:00"
+      - day: دوشنبه
+        start: "08:00"
+        end: "17:00"
+      - day: سه شنبه
+        start: "08:00"
+        end: "17:00"
+      - day: چهارشنبه
+        start: "08:00"
+        end: "17:00"
+      - day: پنجشنبه
+        start: "08:00"
+        end: "17:00"
+      - day: جمعه
+        start: "08:00"
+        end: "17:00"
